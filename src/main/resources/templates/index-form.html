@@ -1,5 +1,41 @@
-<html>
-<body>
-<p> Hello Spring Boot </p>
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${pageTitle}">Persons List</title>
+</head>
+<body th:replace="~{layout :: layout( ~{ :: content } )}">
+    <div th:fragment="content">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2>Persons Data</h2>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Gender</th>
+                            <th>Street</th>
+                            <th>City</th>
+                            <th>State</th>
+                            <th>Zip Code</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="person : ${persons}">
+                            <td th:text="${person.firstName}"></td>
+                            <td th:text="${person.lastName}"></td>
+                            <td th:text="${person.gender}"></td>
+                            <td th:text="${person.address?.street} ?: 'N/A'"></td>
+                            <td th:text="${person.address?.city} ?: 'N/A'"></td>
+                            <td th:text="${person.address?.state} ?: 'N/A'"></td>
+                            <td th:text="${person.address?.zipCode} ?: 'N/A'"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
